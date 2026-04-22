@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Index</title>
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("../assets/fonts/Manrope-Variable.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 200 800;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Playfair Display";
+        src: url("../assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: swap;
+      }
+
+      :root {
+        --bg: #fbf5ee;
+        --card: rgba(255, 255, 255, 0.82);
+        --text: #33261e;
+        --muted: #7b6757;
+        --accent: #b78a54;
+        --accent-soft: #f0dfc8;
+        --line: rgba(123, 103, 87, 0.16);
+        --shadow: 0 20px 50px rgba(83, 61, 43, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 15%, #f5e4ce 0 12rem, transparent 18rem),
+          radial-gradient(circle at 85% 20%, #e9f1e9 0 10rem, transparent 16rem),
+          linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
+      }
+
+      main {
+        width: min(100%, 820px);
+        padding: clamp(24px, 5vw, 48px);
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.2rem, 6vw, 4.5rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        max-width: 560px;
+        margin: 16px 0 32px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .exercise-list {
+        display: grid;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .exercise-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        color: var(--text);
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.72);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .exercise-link:hover {
+        transform: translateY(-2px);
+        border-color: rgba(183, 138, 84, 0.36);
+        background: #fffaf3;
+        box-shadow: 0 14px 28px rgba(83, 61, 43, 0.1);
+      }
+
+      .exercise-link:focus-visible {
+        outline: 3px solid var(--accent-soft);
+        outline-offset: 4px;
+      }
+
+      .number {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--accent), #cfb189);
+      }
+
+      .content {
+        flex: 1;
+      }
+
+      .title {
+        display: block;
+        font-weight: 800;
+      }
+
+      .desc {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .arrow {
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 12px;
+        }
+
+        main {
+          border-radius: 24px;
+        }
+
+        .exercise-link {
+          align-items: flex-start;
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Exercise Pages</h1>
+      <p></p>
+      <ul class="exercise-list">
+        <li>
+          <a class="exercise-link" href="01-mobile-home.html">
+            <span class="number">01</span>
+            <span class="content">
+              <span class="title">Mobile Home</span>
+              <!-- <span class="desc">Trang chủ mobile cho City Explorer.</span>
+             -->
+            </span>
+            <span class="arrow">Open</span>
+          </a>
+        </li>
+        <li>
+          <a class="exercise-link" href="02-tablet-learning-dashboard.html">
+            <span class="number">02</span>
+            <span class="content">
+              <span class="title">Tablet Learning Dashboard</span>
+              <!-- <span class="desc">Dashboard học tập phù hợp tablet và desktop.</span>
+             -->
+            </span>
+            <span class="arrow">Open</span>
+          </a>
+        </li>
+        <li>
+          <a class="exercise-link" href="03-web-analytics.html">
+            <span class="number">03</span>
+            <span class="content">
+              <span class="title">Web Analytics</span>
+              <!-- <span class="desc">Giao diện phân tích dữ liệu trên web.</span>
+             -->
+            </span>
+            <span class="arrow">Open</span>
+          </a>
+        </li>
+        <li>
+          <a class="exercise-link" href="04-mobile-checkout.html">
+            <span class="number">04</span>
+            <span class="content">
+              <span class="title">Mobile Checkout</span>
+              <!-- <span class="desc">Màn hình thanh toán mobile sáng sủa.</span>
+             -->
+            </span>
+            <span class="arrow">Open</span>
+          </a>
+        </li>
+        <li>
+          <a class="exercise-link" href="05-form-profile-settings.html">
+            <span class="number">05</span>
+            <span class="content">
+              <span class="title">Profile Settings Form</span>
+              <!-- <span class="desc">Form cài đặt tài khoản và bảo mật.</span>
+             -->
+            </span>
+            <span class="arrow">Open</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
