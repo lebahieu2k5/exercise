@@ -1,0 +1,266 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --space-1: clamp(0.45rem, 0.25rem + 0.5vw, 0.8rem);
+  --space-2: clamp(0.75rem, 0.45rem + 0.8vw, 1.1rem);
+  --space-3: clamp(1rem, 0.65rem + 1vw, 1.5rem);
+  --space-4: clamp(1.35rem, 0.95rem + 1.4vw, 2.1rem);
+  --space-5: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  --radius-sm: 1rem;
+  --radius-md: 1.35rem;
+  --radius-lg: 1.85rem;
+  --radius-xl: 2.4rem;
+  --page-width: 72rem;
+  --text: #2f241d;
+  --muted: rgba(79, 61, 49, 0.72);
+  --line: rgba(122, 94, 69, 0.12);
+  --panel: rgba(255, 251, 246, 0.8);
+  --panel-strong: rgba(255, 250, 244, 0.94);
+  --accent: #b78a54;
+  --accent-strong: #dbc09b;
+  --glow-1: rgba(237, 220, 196, 0.65);
+  --glow-2: rgba(224, 234, 227, 0.78);
+  --input-bg: rgba(255, 255, 255, 0.92);
+  --shadow-sm: 0 10px 28px rgba(73, 52, 38, 0.08);
+  --shadow-md: 0 18px 42px rgba(73, 52, 38, 0.12);
+  --shadow-xl: 0 26px 70px rgba(73, 52, 38, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(
+    --page-bg,
+    linear-gradient(180deg, #fffdfa 0%, #f7f1ea 52%, #f4eee8 100%)
+  );
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(54px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: min(34rem, 48vw);
+  height: min(34rem, 48vw);
+  top: -10rem;
+  right: -10rem;
+  background: var(--glow-1);
+}
+
+body::after {
+  width: min(28rem, 40vw);
+  height: min(28rem, 40vw);
+  left: -8rem;
+  bottom: -9rem;
+  background: var(--glow-2);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+body > header,
+body > footer,
+body > nav,
+main {
+  width: min(calc(100% - 1.5rem), var(--page-width));
+  margin-inline: auto;
+}
+
+.page-shell,
+.dashboard-shell,
+.settings-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.55rem + 2.2vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 2.1rem);
+}
+
+h3 {
+  font-size: clamp(1rem, 0.92rem + 0.45vw, 1.35rem);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.1rem) calc(50% - 0.1rem),
+    calc(100% - 0.78rem) calc(50% - 0.1rem);
+  background-repeat: no-repeat;
+  background-size: 0.35rem 0.35rem;
+  padding-right: 2.4rem;
+}
+
+input::placeholder {
+  color: color-mix(in srgb, var(--muted) 72%, transparent);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+::selection {
+  background: rgba(183, 138, 84, 0.18);
+  color: var(--text);
+}
+
+@supports not (backdrop-filter: blur(2px)) {
+  :root {
+    --panel: rgba(255, 251, 246, 0.96);
+  }
+}
+
+@media (max-width: 640px) {
+  body > header,
+  body > footer,
+  body > nav,
+  main {
+    width: min(calc(100% - 1rem), var(--page-width));
+  }
+
+  body::before {
+    top: -12rem;
+    right: -13rem;
+  }
+
+  body::after {
+    left: -11rem;
+    bottom: -11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

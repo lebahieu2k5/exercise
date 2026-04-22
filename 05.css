@@ -1,0 +1,169 @@
+@import "./luxury-base.css";
+
+body.screen-settings {
+  --page-width: 80rem;
+  --page-bg:
+    radial-gradient(circle at 12% 10%, rgba(240, 228, 208, 0.92), transparent 18%),
+    radial-gradient(circle at 86% 16%, rgba(246, 236, 226, 0.9), transparent 18%),
+    linear-gradient(180deg, #fffdfa 0%, #faf5ef 54%, #f6efe7 100%);
+  --panel: rgba(255, 255, 255, 0.84);
+  --panel-strong: rgba(255, 255, 255, 0.96);
+  --text: #33261e;
+  --muted: rgba(88, 67, 53, 0.72);
+  --line: rgba(124, 96, 74, 0.12);
+  --accent: #a27b53;
+  --accent-strong: #d7bd96;
+  --glow-1: rgba(240, 228, 208, 0.88);
+  --glow-2: rgba(246, 236, 226, 0.86);
+  --input-bg: rgba(255, 255, 255, 0.96);
+}
+
+.screen-settings .topbar {
+  padding-top: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.screen-settings .topbar h1 {
+  max-width: 10ch;
+}
+
+.screen-settings .account-card,
+.screen-settings .preferences-card,
+.screen-settings .security-card,
+.screen-settings .actions-card {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.2rem, 2vw, 1.75rem);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.screen-settings .account-card::before,
+.screen-settings .preferences-card::before,
+.screen-settings .security-card::before,
+.screen-settings .actions-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4rem;
+  background: linear-gradient(180deg, rgba(215, 189, 150, 0.14), transparent);
+  pointer-events: none;
+}
+
+.screen-settings .account-card,
+.screen-settings .preferences-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.screen-settings .account-card > h2,
+.screen-settings .preferences-card > h2,
+.screen-settings .security-card > h2 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9a754a;
+}
+
+.screen-settings .preferences-card label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(162, 123, 83, 0.06);
+  border: 1px solid rgba(162, 123, 83, 0.08);
+  color: var(--text);
+}
+
+.screen-settings .preferences-card label[for="theme"] {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.screen-settings .preferences-card input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  flex: none;
+}
+
+.screen-settings .security-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.screen-settings .security-card button,
+.screen-settings .actions-card button {
+  padding: 0.95rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.screen-settings .security-card button {
+  background: rgba(162, 123, 83, 0.08);
+  color: var(--text);
+  font-weight: 700;
+  text-align: left;
+}
+
+.screen-settings .actions-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.screen-settings .actions-card button:first-child {
+  background: linear-gradient(135deg, #a27b53, #cfb189);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 12px 24px rgba(162, 123, 83, 0.18);
+}
+
+.screen-settings .actions-card button:last-child {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+}
+
+@media (min-width: 900px) {
+  .screen-settings .settings-form {
+    grid-template-columns: 1.08fr 0.92fr;
+    grid-template-areas:
+      "account preferences"
+      "security preferences"
+      "actions actions";
+    align-items: start;
+  }
+
+  .screen-settings .account-card {
+    grid-area: account;
+  }
+
+  .screen-settings .preferences-card {
+    grid-area: preferences;
+    height: 100%;
+  }
+
+  .screen-settings .security-card {
+    grid-area: security;
+  }
+
+  .screen-settings .actions-card {
+    grid-area: actions;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: end;
+  }
+}
+
+@media (max-width: 520px) {
+  .screen-settings .topbar h1 {
+    max-width: none;
+  }
+}
